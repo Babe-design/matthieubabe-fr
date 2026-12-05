@@ -19,7 +19,7 @@ try {
   }
   if (!ready) throw new Error("The local rendering server did not become ready.");
   const executablePath = process.env.CHROMIUM_PATH || await fs.access("/usr/bin/chromium").then(() => "/usr/bin/chromium", () => undefined);
-  browser = await chromium.launch({ executablePath, args: ["--no-sandbox", "--disable-dev-shm-usage", "--enable-unsafe-swiftshader"] });
+  browser = await chromium.launch({ executablePath, chromiumSandbox: true, args: ["--disable-dev-shm-usage", "--enable-unsafe-swiftshader"] });
   const page = await browser.newPage({ viewport: { width: 360, height: 160 }, deviceScaleFactor: 4 });
   await page.route("https://**/*", route => route.abort());
   await page.goto(address, { waitUntil: "domcontentloaded" });
