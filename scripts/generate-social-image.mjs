@@ -5,7 +5,7 @@ const font = await fs.readFile("public/fonts/allo-variable.woff2");
 const css = (await fs.readFile("src/styles/site.css", "utf8"))
   .replace('url("/fonts/allo-variable.woff2")', `url("data:font/woff2;base64,${font.toString("base64")}")`);
 const executablePath = process.env.CHROMIUM_PATH || await fs.access("/usr/bin/chromium").then(() => "/usr/bin/chromium", () => undefined);
-const browser = await chromium.launch({ executablePath, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+const browser = await chromium.launch({ executablePath, chromiumSandbox: true, args: ["--disable-dev-shm-usage"] });
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
   await page.setContent(`<!doctype html><html lang="en"><head><meta charset="UTF-8"><style>
