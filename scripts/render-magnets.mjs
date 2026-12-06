@@ -22,6 +22,8 @@ try {
   browser = await chromium.launch({ executablePath, chromiumSandbox: true, args: ["--disable-dev-shm-usage", "--enable-unsafe-swiftshader"] });
   const page = await browser.newPage({ viewport: { width: 360, height: 160 }, deviceScaleFactor: 4 });
   await page.route("https://**/*", route => route.abort());
+  // Give the scene a same-origin document without the dev client's live reload.
+  await page.route(`${address}/`, route => route.fulfill({ contentType: "text/html", body: "<!doctype html><title>Magnet render</title>" }));
   await page.goto(address, { waitUntil: "domcontentloaded" });
   await page.evaluate(async () => {
     const { createMagnetScene } = await import("/src/scripts/magnet-scene.ts");
