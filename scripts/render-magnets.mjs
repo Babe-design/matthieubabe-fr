@@ -5,7 +5,7 @@ import sharp from "sharp";
 
 // Render the actual Three.js scene, so the immediate/no-JS image stays identical.
 const address = "http://127.0.0.1:4327";
-const server = spawn(process.execPath, ["node_modules/astro/astro.js", "dev", "--host", "127.0.0.1", "--port", "4327"], {
+const server = spawn(process.execPath, ["node_modules/astro/bin/astro.mjs", "dev", "--host", "127.0.0.1", "--port", "4327"], {
   stdio: "ignore", env: { ...process.env, ASTRO_TELEMETRY_DISABLED: "1" }
 });
 let browser;
