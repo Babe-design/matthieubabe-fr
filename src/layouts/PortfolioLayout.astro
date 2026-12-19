@@ -1,15 +1,19 @@
 ---
 import SiteLayout from "./SiteLayout.astro";
 import { site } from "../data/site";
-interface Props { section: "work" | "experiment" | "about"; }
-const { section } = Astro.props;
-const title = section === "work" ? site.name : `${section === "experiment" ? "Experiment" : "About"} — ${site.name}`;
+interface Props {
+  section: "work" | "experiment" | "about";
+  experiment?: { name: string; description: string; image: string; alt: string };
+}
+const { section, experiment } = Astro.props;
+const label = experiment?.name ?? { work: "Work", experiment: "Experiment", about: "About" }[section];
+const title = section === "work" ? site.name : `${label} — ${site.name}`;
 const panelAnimation = {
   old: { name: "portfolio-out", duration: "180ms", easing: "var(--ease-out)", fillMode: "both" },
   new: { name: "portfolio-in", duration: "1ms", easing: "var(--ease-out)", fillMode: "both" }
 };
 ---
-<SiteLayout home title={title} description={`${site.intro} at ${site.company.name}. ${site.about[0]}`}>
+<SiteLayout home title={title} experiment={experiment} description={experiment?.description ?? `${site.intro} at ${site.company.name}. ${site.about[0]}`}>
   <div class="portfolio-head" transition:name="portfolio-heading" transition:animate="none">
     <nav class="portfolio-nav" aria-label="Portfolio sections">
       <a href="/" data-section-link aria-current={section === "work" ? "page" : undefined}>Work</a>
@@ -18,7 +22,7 @@ const panelAnimation = {
     </nav>
   </div>
   <main id="content" class="portfolio-content" data-intro-reveal transition:name="portfolio-panel" transition:animate={{ forwards: panelAnimation, backwards: panelAnimation }}>
-    <h1 class="sr-only">{section === "about" ? "About Matthieu Babe" : `Matthieu Babe — ${section === "experiment" ? "Experiment" : "Work"}`}</h1>
+    <h1 class="sr-only">{section === "about" ? "About Matthieu Babe" : `Matthieu Babe — ${label}`}</h1>
     <slot />
   </main>
 <script>

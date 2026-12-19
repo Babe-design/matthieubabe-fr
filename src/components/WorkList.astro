@@ -16,6 +16,7 @@ import { work } from "../data/site";
       <Row class:list={["work-row", { "work-link": entry.href }]} {...link}>
         <span class="work-title">{entry.title}</span>
         <span class="work-detail">{entry.detail}</span>
+        {entry.thumbnail && <img class="work-thumb" src={entry.thumbnail} width="216" height="144" alt="" loading="lazy" decoding="async" />}
       </Row>
     </li>;
   })}

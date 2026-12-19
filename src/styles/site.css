@@ -140,6 +140,20 @@ p { margin: 0; }
 .work-link { position: relative; isolation: isolate; border-radius: 14px; text-decoration: none; }
 .work-link::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--work-highlight-color); opacity: 0; transition: opacity 90ms ease; }
 .work-link:focus-visible::before { opacity: 1; transition-duration: 130ms; }
+.work-thumb { display: none; }
+@media (width < 1024px), (any-hover: none) {
+  .work-list > li:has(.work-thumb) { width: 100%; }
+  .work-row:has(.work-thumb) { grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; }
+  .work-thumb {
+    display: block;
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: center;
+    width: clamp(54px, 18vw, 72px);
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / .055);
+  }
+}
 .work-title { font-weight: 500; }
 .work-link .work-title { text-decoration: underline; text-decoration-color: #e6e6e6; text-underline-offset: .18em; }
 .work-detail { color: var(--muted); font-size: 15px; }
@@ -323,16 +337,24 @@ html:has(.changelog-sheet[open]) { overflow: hidden; }
   .changelog-sheet[open], .changelog-sheet.is-closing, .changelog-sheet::backdrop { animation: none; }
 }
 
-/* The letters overlap in reading order, then the page follows the final settle. */
+/* On Work the first project enters with the final letter. */
 .is-home {
   --letter-start: 105ms;
   --letter-span: 405ms;
   --letter-step: 220ms;
-  --spacing-start: calc(var(--letter-start) + 3 * var(--letter-step) + var(--letter-span) - 120ms);
+  --last-letter: calc(var(--letter-start) + 3 * var(--letter-step));
+  --spacing-start: calc(var(--last-letter) + var(--letter-span) - 120ms);
   --spacing-settle: 190ms;
   --name-end: calc(var(--spacing-start) + var(--spacing-settle));
   --intro-copy-span: 580ms;
+  --copy-start: var(--name-end);
   --nav-start: calc(var(--name-end) + 85ms);
+}
+.is-home:has(.work-list) {
+  --letter-start: 45ms;
+  --letter-step: 175ms;
+  --copy-start: calc(var(--last-letter) - 180ms);
+  --nav-start: calc(var(--last-letter) - 90ms);
 }
 html:is([data-entrance="pending"], [data-entrance="ready"]) .is-home .identity-copy-window:not(:focus-within) { overflow: clip; overflow-clip-margin: 2px; }
 html[data-entrance="pending"] .is-home :is(.identity-letter, .identity-eyebrow, .intro-line, .portfolio-nav, .signature:not(.portfolio-reveal)) { opacity: 0; }
@@ -418,7 +440,7 @@ html[data-entrance="ready"] .is-home :where(.identity-eyebrow, .intro-line, .por
   animation: identity-copy-in var(--intro-copy-span) var(--ease-out) both;
 }
 html[data-entrance="ready"] .is-home .identity-eyebrow { --from-y: 8px; animation-duration: 520ms; }
-html[data-entrance="ready"] .is-home .intro-line { --from-y: calc(-100% - 8px); animation-delay: var(--name-end); }
+html[data-entrance="ready"] .is-home .intro-line { --from-y: calc(-100% - 8px); animation-delay: var(--copy-start); }
 html[data-entrance="ready"] .is-home .portfolio-nav { --from-y: -14px; animation-delay: var(--nav-start); }
 html[data-entrance="ready"] .is-home .signature:not(.portfolio-reveal) { --from-y: -6px; animation-delay: calc(var(--name-end) + 355ms); }
 html[data-entrance] .is-home :is(.intro-line, .portfolio-nav, .signature:not(.portfolio-reveal)):focus-within,
@@ -469,6 +491,9 @@ html[data-entrance] .is-home .identity-name:focus-visible .identity-letter { opa
     animation: none;
   }
   html[data-entrance="ready"] [data-intro-reveal] { --reveal-start: calc(var(--nav-start) + 280ms); }
+  html[data-entrance="ready"] [data-intro-reveal]:has(.work-list) { --reveal-start: var(--last-letter); }
+  .portfolio-reveal:has(#cloud:target),
+  html[data-entrance="skipped"] .portfolio-reveal { animation: none; }
   .portfolio-reveal:focus-within { animation-delay: 0ms; animation-duration: 1ms; }
 }
 @keyframes portfolio-entry-in {

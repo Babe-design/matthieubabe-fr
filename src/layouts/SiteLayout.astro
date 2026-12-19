@@ -5,12 +5,19 @@ import { ClientRouter } from "astro:transitions";
 import { site } from "../data/site";
 import Identity from "../components/Identity.astro";
 import "../styles/site.css";
-interface Props { title?: string; description?: string; home?: boolean; }
-const { home = false, title = site.name, description = "The personal space of Matthieu Babe. A few things, over time." } = Astro.props;
+interface Props {
+  title?: string;
+  description?: string;
+  home?: boolean;
+  experiment?: { image: string; alt: string };
+}
+const { home = false, experiment, title = site.name, description = "The personal space of Matthieu Babe. A few things, over time." } = Astro.props;
+const socialImage = new URL(experiment?.image ?? "/social/og-image.png", site.url);
+const socialAlt = experiment?.alt ?? "I’m Matthieu. Babe. Design leader at Datadog.";
 const canonical = new URL(Astro.url.pathname, site.url);
 ---
 <!doctype html>
-<html lang="en" data-home={home ? "" : undefined} transition:animate="none">
+<html lang="en" data-home={home && !experiment ? "" : undefined} transition:animate="none">
   <head>
     <meta charset="UTF-8" />
     <script is:inline src="/site-bootstrap.js"></script>
@@ -28,15 +35,15 @@ const canonical = new URL(Astro.url.pathname, site.url);
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={`${site.url}/social/og-image.png`} />
-    <meta property="og:image:alt" content="I’m Matthieu. Babe. Design leader at Datadog." />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content={socialAlt} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={`${site.url}/social/og-image.png`} />
-    <meta name="twitter:image:alt" content="I’m Matthieu. Babe. Design leader at Datadog." />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={socialAlt} />
     <link rel="preload" as="font" href="/fonts/allo-variable.woff2" type="font/woff2" crossorigin="anonymous" />
   </head>
   <body class:list={{ "is-home": home }}>
