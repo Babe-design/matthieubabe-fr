@@ -19,13 +19,17 @@
 </div>
 
 <style>
-  #cloud { scroll-margin-top: clamp(24px, 100svh - 460px, 440px); }
+  #cloud {
+    scroll-margin-top: clamp(24px, 100svh - 460px, 440px);
+    padding: 0;
+    border: 0;
+  }
   video {
     display: block;
     height: auto;
-    min-height: min(300px, 100vw - 82px);
-    border-radius: 12px;
-    background: #f7f6f4;
+    min-height: min(300px, 100vw - 64px);
+    border-radius: inherit;
+    background: linear-gradient(#6189b9, #c0cce1 55%, #ffdad0);
     object-fit: cover;
   }
   video:not([controls]) {
