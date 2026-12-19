@@ -14,7 +14,7 @@ const canonical = new URL(Astro.url.pathname, site.url);
   <head>
     <meta charset="UTF-8" />
     <script is:inline src="/site-bootstrap.js"></script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" transition:persist="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <ClientRouter />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#ffffff" />
@@ -38,7 +38,6 @@ const canonical = new URL(Astro.url.pathname, site.url);
     <meta name="twitter:image" content={`${site.url}/social/og-image.png`} />
     <meta name="twitter:image:alt" content="I’m Matthieu. Babe. Design leader at Datadog." />
     <link rel="preload" as="font" href="/fonts/allo-variable.woff2" type="font/woff2" crossorigin="anonymous" />
-    <Analytics />
   </head>
   <body class:list={{ "is-home": home }}>
     <a class="skip-link" href="#content">Skip to content</a>
@@ -49,6 +48,7 @@ const canonical = new URL(Astro.url.pathname, site.url);
     <script>
       import "../scripts/site-entrance";
     </script>
+    <Analytics />
     <SpeedInsights />
   </body>
 </html>

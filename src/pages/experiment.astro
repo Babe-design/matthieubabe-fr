@@ -1,11 +1,13 @@
 ---
 import PortfolioLayout from "../layouts/PortfolioLayout.astro";
+import Cloud from "../components/Cloud.astro";
 import MagnetPlayground from "../components/MagnetPlayground.astro";
 import DrawingPad from "../components/DrawingPad.astro";
 import GummyPlayground from "../components/GummyPlayground.astro";
 import SensitivitySlider from "../components/SensitivitySlider.astro";
 
 const experiments = [
+  { label: "Cloud", Card: Cloud },
   { label: "AI Guard sensitivity", Card: SensitivitySlider },
   { label: "Yellow gummy b", Card: GummyPlayground },
   { label: "Drawing pad", Card: DrawingPad },

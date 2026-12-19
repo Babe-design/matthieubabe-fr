@@ -53,6 +53,7 @@ const formatted = new Intl.DateTimeFormat("en", {dateStyle:"long", timeStyle:"sh
         sheet.classList.add("is-closing");
         await Promise.allSettled(sheet.getAnimations().map(animation => animation.finished));
         sheet.close();
+        trigger.focus({ preventScroll: true });
         sheet.classList.remove("is-closing");
         closing = false;
       };
