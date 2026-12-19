@@ -24,6 +24,7 @@ type WorkEntry = {
   title: string;
   detail: string;
   href?: string;
+  thumbnail?: string;
   preview?: { image: string; width: number; height: number; caption: string };
 };
 
@@ -33,13 +34,15 @@ export const work: readonly WorkEntry[] = [
     title: "AI Guard",
     detail: "Datadog · 2026",
     href: "https://www.datadoghq.com/products/security/ai-guard/",
+    thumbnail: "/images/work/ai-guard-signals-thumb.webp",
     preview: { image: "/images/work/ai-guard-signals.webp", width: 1600, height: 900, caption: "AI Guard · Datadog" }
   },
   {
     id: "cloud",
     title: "Cloud",
     detail: "iOS experiment · 2026",
-    href: "/experiment/#cloud",
+    href: "/experiment/cloud/",
+    thumbnail: "/images/work/cloud-nacre-thumb.webp",
     preview: { image: "/images/work/cloud-nacre.webp", width: 1200, height: 800, caption: "A cloud you can turn with one finger." }
   },
   {
@@ -47,6 +50,7 @@ export const work: readonly WorkEntry[] = [
     title: "The care era",
     detail: "Writing · 2026",
     href: "https://medium.com/@MatthieuBabe/the-care-era-7342fbb5f832",
+    thumbnail: "/images/work/the-care-era-thumb.webp",
     preview: { image: "/images/work/the-care-era.webp", width: 1024, height: 1024, caption: "Compose, don’t generate." }
   },
   {
@@ -84,6 +88,11 @@ type ChangelogEntry = {
 };
 
 export const changelog: ChangelogEntry[] = [
+  {
+    date: "2026-12-19T18:04:00Z",
+    title: "A closer look at Work",
+    changes: ["Cloud has its own page and share image.", "Work appears as the last letter settles.", "The first three projects now have thumbnails on mobile."]
+  },
   {
     date: "2026-12-19T17:30:00Z",
     title: "Cloud at dusk",

@@ -1,0 +1,25 @@
+---
+import Cloud from "../../components/Cloud.astro";
+import PortfolioLayout from "../../layouts/PortfolioLayout.astro";
+
+const experiment = {
+  name: "Cloud",
+  description: "A little cloud you can turn with a finger. Built for iOS.",
+  image: "/social/cloud.jpg",
+  alt: "A softly lit cloud in a blue and peach sky at dusk.",
+};
+---
+<PortfolioLayout section="experiment" experiment={experiment}>
+  <Cloud />
+  <div class="cloud-footer">
+    <span>Cloud</span>
+    <a href="/experiment/#cloud">All experiments</a>
+  </div>
+</PortfolioLayout>
+
+<style>
+  .cloud-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 6px; }
+  span { font-weight: 500; }
+  a { color: var(--muted); padding-block: 10px; }
+  a:hover, a:focus-visible { color: var(--ink); }
+</style>

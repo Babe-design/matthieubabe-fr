@@ -25,10 +25,9 @@ async function playEntrance(root: HTMLElement, word: HTMLElement, images: Return
   if (root.dataset.entrance !== "pending") return;
   const font = document.fonts.load('720 120px "Allo"', "Babe").catch(() => {});
   await Promise.all([
-    Promise.race([font, wait(700)]),
-    Promise.race([Promise.all(images.slice(0, 2)), wait(240)])
+    Promise.race([font, wait(350)]),
+    Promise.race([Promise.all(images.slice(0, 2)), wait(150)])
   ]);
-  await wait(130);
   if (root.dataset.entrance !== "pending") return;
 
   word.querySelectorAll<HTMLElement>(".identity-art[data-loaded]").forEach(art => { art.dataset.entranceArt = ""; });
