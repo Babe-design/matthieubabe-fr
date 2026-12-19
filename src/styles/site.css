@@ -242,7 +242,6 @@ p { margin: 0; }
     transition: opacity 160ms ease-out, transform 240ms var(--ease-out), visibility 0s;
   }
   .work-preview > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center; border-radius: 9px; }
-  .work-preview[data-preview-card="cloud"] > img { object-position: center 14%; }
   .work-preview figcaption { margin: 10px 4px 3px; color: var(--muted); font-size: 13px; }
 }
 .signature { padding-top: 96px; font-size: 15px; line-height: 1.65; }
