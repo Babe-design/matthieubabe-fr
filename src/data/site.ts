@@ -6,7 +6,7 @@ export const site = {
   company: { name: "Datadog", href: "https://www.datadoghq.com/product/security-platform/" },
   about: [
     "I’m Matthieu, currently in Paris, leading design for Security at Datadog.",
-    "I take optimism quite seriously. I like curious people, good ideas, and the energy of making things together. Good ideas tend to start with a “what if?”",
+    "I take optimism quite seriously. I like curious people, good\u00a0ideas, and the\u00a0energy of making things together. Good\u00a0ideas tend to start with a\u00a0“what\u00a0if?”",
     "I care about the details, the people, and making room for joy along the way."
   ],
   aboutNickname: "But usually people call me Babe",
@@ -34,6 +34,13 @@ export const work: readonly WorkEntry[] = [
     detail: "Datadog · 2026",
     href: "https://www.datadoghq.com/products/security/ai-guard/",
     preview: { image: "/images/work/ai-guard-signals.webp", width: 1600, height: 900, caption: "AI Guard · Datadog" }
+  },
+  {
+    id: "cloud",
+    title: "Cloud",
+    detail: "iOS experiment · 2026",
+    href: "/experiment/#cloud",
+    preview: { image: "/images/work/cloud-nacre.webp", width: 1200, height: 800, caption: "A cloud you can turn with one finger." }
   },
   {
     id: "the-care-era",
@@ -77,6 +84,11 @@ type ChangelogEntry = {
 };
 
 export const changelog: ChangelogEntry[] = [
+  {
+    date: "2026-12-19T17:30:00Z",
+    title: "Cloud at dusk",
+    changes: ["Drag across the sky in Experiment to turn the cloud.", "Work previews respond faster and the captions are easier to read."]
+  },
   {
     date: "2026-11-19T19:42:25Z",
     title: "A new excerpt for The care era",

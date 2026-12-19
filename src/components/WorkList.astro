@@ -4,10 +4,11 @@ import { work } from "../data/site";
 <ul class="work-list" aria-label="Selected work and writing">
   {work.map((entry, index) => {
     const Row = entry.href ? "a" : "div";
+    const external = entry.href?.startsWith("https://");
     const link = entry.href ? {
       href: entry.href,
-      target: "_blank",
-      rel: "noopener noreferrer",
+      target: external ? "_blank" : undefined,
+      rel: external ? "noopener noreferrer" : undefined,
       "data-preview": entry.preview ? entry.id : undefined,
     } : {};
 
